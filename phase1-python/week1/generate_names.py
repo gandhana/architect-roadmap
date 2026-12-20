@@ -1,6 +1,10 @@
-prefix = "srv-web"
+prefix = input("Enter prefix (e.g. srv-web): ")
+count = int(input("How many names? "))
 
-for i in range(1, 11):
-   print(f"{prefix}-{i:02d}")
-   open("generated_servers.txt", "w") and f.write(name + "\n")
-   
+with open("generated_servers.txt", "w") as f:
+    for i in range(1, count + 1):
+        name = f"{prefix}-{i:02d}"
+        print(name)
+        f.write(name + "\n")
+
+print(f"{count} names saved to generated_servers.txt")
