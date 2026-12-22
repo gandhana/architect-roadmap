@@ -1,17 +1,20 @@
-def gb_to_mb(gb):
-    return gb * 1024
+def format_size(gb):
+    if gb >= 1024:
+        return f"{gb / 1024:.1f} TB"
+    return f"{gb} GB"
 
 
-def is_high(value, threshold=70):
-    return value > threshold
+def check_cpu(cpu):
+    if cpu >= 90:
+        return "CRITICAL"
+    elif cpu >= 70:
+        return "WARNING"
+    else:
+        return "OK"
 
 
-def describe_server(name, env="prod"):
-    return f"Server {name} is in {env}"
-
-
-print(gb_to_mb(2))
-print(is_high(91))
-print(is_high(70, threshold=60))
-print(describe_server("web01"))
-print(describe_server("db01", env="dev"))
+print(format_size(2048))
+print(format_size(500))
+print(check_cpu(45))
+print(check_cpu(75))
+print(check_cpu(95))
