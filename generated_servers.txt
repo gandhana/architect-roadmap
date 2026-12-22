@@ -1,5 +1,0 @@
-srv-web-01
-srv-web-02
-srv-web-03
-srv-web-04
-srv-web-05
